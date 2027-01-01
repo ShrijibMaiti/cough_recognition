@@ -1,4 +1,4 @@
-// INMP441 -> ESP32 -> USB serial, 16 kHz mono 16-bit. Needs the "esp32" Arduino core 3.x.
+// INMP441 -> ESP32 -> USB serial, 16 kHz mono 16-bit. Compiled with the "esp32" Arduino core 4.0.0.
 // Board: classic ESP32 DevKit V1. Other variants (S3, C3) need different pins.
 // Wiring: VDD->3V3 (never 5V)  GND->GND  L/R->GND  SCK->26  WS->25  SD->33
 // Packet format is defined in live.py; change both together.

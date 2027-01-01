@@ -4,16 +4,20 @@ python evaluate.py -> results/recordings.json and cough_rule.json (the rule live
 Window scores hide what happens in pauses and between words; this counts alarms the way a user would see them.
 """
 import json
+import subprocess
+import sys
 from pathlib import Path
 
 import joblib
 import numpy as np
+import soundfile as sf
 
 from audio import SR, WIN, features, load, logmel
 from augment import add_noise, echo, mic, rms
 from data import CONVERSATION, SEED, SPLIT, files, marks, person_of
 from live import QUIET_RMS, EventRule
 
+SCORES = Path("results/scores")      # window scores of every model, rebuilt on each full run
 STEP = 0.25     # finest window spacing tried; coarser rules skip windows
 RULES = [(0.5, 1, "min"), (0.5, 2, "min"), (0.5, 2, "mean"), (0.25, 1, "min"), (0.25, 2, "min"), (0.25, 3, "min"),
          (0.25, 4, "min"), (0.25, 2, "mean"), (0.25, 3, "mean"), (0.25, 4, "mean")]
@@ -34,57 +38,61 @@ def one_cough(x):
 
 
 def recordings(part):
-    """(kind, audio, cough spans in seconds or None) for everyone in one split."""
+    """Yields (kind, audio, cough spans in seconds or None) for everyone in one split, one recording at a time."""
     split = json.loads(SPLIT.read_text())
-    mine = [f for f in files() if split[person_of(f)] == part]
     rng = np.random.default_rng(SEED + 7)
-    out, coughs, talks = [], [], []
-    for f in mine:
+    coughs, talks = [], []
+    for f in files():
+        if split[person_of(f)] != part:
+            continue
         x = load(f)
         if f.parent == CONVERSATION:
             spans = marks(f)["cough"]
-            out.append(("conversation", x, spans[np.argsort(spans[:, 0])]))
-            talks.append((x, spans))
+            talks.append((f, len(x), spans))
+            yield "conversation", pcm16(x), spans[np.argsort(spans[:, 0])]
             continue
         if x.std() < 1e-4:
             continue
         clip = f.stem.split("__")[1]
         kind = ("cough recording" if f.parent.name == "cough" else "counting" if f.parent.name == "speech"
                 else "breathing" if clip.startswith("breathing-deep") else "everyday noise")
-        out.append((kind, x, None))
+        yield kind, pcm16(x), None
         if kind != "everyday noise":
-            out.append((f"{kind}, room mic", mic(echo(x, rng), rng).astype("float32"), None))
+            yield f"{kind}, room mic", pcm16(mic(echo(x, rng), rng)), None
         if kind == "cough recording":
             coughs.append(one_cough(x))
     for c in coughs:        # a single short cough, 5-20 dB above somebody else's conversation
         while True:
-            x, spans = talks[rng.integers(len(talks))]
-            s = int(rng.integers(0, len(x) - 8 * SR))
+            f, n, spans = talks[rng.integers(len(talks))]
+            s = int(rng.integers(0, n - 8 * SR))
             if not np.any((spans[:, 0] < s / SR + 8) & (spans[:, 1] > s / SR)):
                 break
-        x, at = x[s:s + 8 * SR].copy(), 4 * SR
+        x, at = sf.read(f, start=s, frames=8 * SR, dtype="float32")[0], 4 * SR
         c = echo(c, rng)
         x[at:at + len(c)] += c / rms(c) * rms(x) * 10 ** (rng.uniform(5, 20) / 20)
-        out.append(("one cough in conversation", np.clip(x, -1, 1), np.array([[4, 4 + len(c) / SR]])))
-    return out
+        yield "one cough in conversation", pcm16(x), np.array([[4, 4 + len(c) / SR]])
 
 
-def extract(x, feature):
-    """Features of every window, and whether the live detector would treat it as quiet."""
-    x = np.pad(x, (0, max(0, WIN - len(x))))
-    starts = range(0, len(x) - WIN + 1, int(STEP * SR))
-    return np.array([feature(x[i:i + WIN]) for i in starts]), np.array([x[i:i + WIN].std() < QUIET_RMS for i in starts])
+def pcm16(x):
+    """Half the memory of float32, and what the ESP32 sends anyway."""
+    return np.clip(np.round(x * 32768), -32768, 32767).astype("int16")
 
 
 def score_all(recs, feature, scorers):
-    """Cough score of every window: model name -> one array per recording."""
-    out = {name: [] for name in scorers}
-    # a generator, so the features of hours of audio are never all in memory
-    for X, quiet in joblib.Parallel(n_jobs=3, return_as="generator", pre_dispatch="n_jobs")(
-            joblib.delayed(extract)(x, feature) for _, x, _ in recs):
-        for name, score in scorers.items():
-            out[name].append(np.where(quiet, -1e9, score(X)))
-    return out
+    """(model name -> one array of cough scores per recording, the recordings without their audio)."""
+    out, infos = {name: [] for name in scorers}, []
+    for kind, x, spans in recs:
+        infos.append((kind, len(x), spans))
+        x = np.pad(x, (0, max(0, WIN - len(x))))
+        starts, parts = range(0, len(x) - WIN + 1, int(STEP * SR)), {name: [] for name in scorers}
+        for i in range(0, len(starts), 128):        # small batches: a long meeting never has all its features in memory
+            w = [x[j:j + WIN].astype("float32") / 32768 for j in starts[i:i + 128]]
+            X, quiet = np.array([feature(v) for v in w]), np.array([v.std() < QUIET_RMS for v in w])
+            for name, score in scorers.items():
+                parts[name].append(np.where(quiet, -1e9, score(X)))     # the live detector skips quiet windows
+        for name in scorers:
+            out[name].append(np.concatenate(parts[name]))
+    return out, infos
 
 
 def alarms(s, hop, agree, combine, threshold):
@@ -103,11 +111,11 @@ def measure(recs, scores, rule):
     """Per kind: share of recordings or coughs that raised an event, and false events per hour."""
     late = 1.1 + (rule[1] - 1) * rule[0]        # the last window touching a cough ends about 1 s after it
     n = {}
-    for (kind, x, spans), s in zip(recs, scores):
+    for (kind, samples, spans), s in zip(recs, scores):
         t, starts = alarms(s, *rule)
         r = n.setdefault(kind, {"recordings": 0, "hours": 0.0, "with_event": 0, "false_events": 0, "coughs": 0, "found": 0})
         r["recordings"] += 1
-        r["hours"] += len(x) / SR / 3600
+        r["hours"] += samples / SR / 3600
         r["with_event"] += len(starts) > 0
         if spans is None:
             r["false_events"] += len(starts)
@@ -146,20 +154,44 @@ def as_tuple(r):
     return r["hop"], r["agree"], r["combine"], r["threshold"]
 
 
-def main():
-    import keras
-    val, test = recordings("val"), recordings("test")
+def baseline_scorers():
     base = joblib.load("cough_classifier.pkl")
-    kept = json.loads(Path("results/cnn_metrics.json").read_text())["kept_run"]
+    return {"random_forest": lambda X: base["random_forest"].predict_proba(X)[:, 0],
+            "svm": lambda X: base["svm"].decision_function(X)[:, 0]}
+
+
+def cnn_scorers():
+    import keras
     nets = {f"cnn_run{i}": keras.models.load_model(f"results/cnn_run{i}.keras") for i in range(3)}
-    groups = [(features, {"random_forest": lambda X: base["random_forest"].predict_proba(X)[:, 0],
-                          "svm": lambda X: base["svm"].decision_function(X)[:, 0]}),
-              (logmel, {k: lambda X, n=n: n.predict(X, batch_size=256, verbose=0)[:, 0].astype(float) for k, n in nets.items()})]
+    return {k: lambda X, n=n: np.asarray(n(X, training=False))[:, 0].astype(float) for k, n in nets.items()}
+
+
+FAMILIES = {"baselines": (features, baseline_scorers), "cnn": (logmel, cnn_scorers)}
+
+
+def score_to_file(family, part):
+    feature, load_scorers = FAMILIES[family]
+    SCORES.mkdir(parents=True, exist_ok=True)
+    joblib.dump(score_all(recordings(part), feature, load_scorers()), SCORES / f"{family}_{part}.pkl")
+    print(family, part, "scored", flush=True)
+
+
+def main():
+    """python evaluate.py does everything; "score FAMILY PART" and "choose" run single steps, for example in parallel."""
+    if sys.argv[1:2] == ["score"]:
+        return score_to_file(*sys.argv[2:])
+    if sys.argv[1:] != ["choose"]:
+        for family in FAMILIES:
+            for part in ("val", "test"):        # separate processes, so each gives its memory back
+                subprocess.run([sys.executable, __file__, "score", family, part], check=True)
+    kept = json.loads(Path("results/cnn_metrics.json").read_text())["kept_run"]
     results = {"kept": f"cnn_run{kept}", "models": {}}
-    on_val, on_test = {}, {}
-    for feature, scorers in groups:
-        on_val.update(score_all(val, feature, scorers))
-        on_test.update(score_all(test, feature, scorers))
+    on_val, on_test, infos = {}, {}, {}
+    for family in FAMILIES:
+        for part, scores in (("val", on_val), ("test", on_test)):
+            got, infos[part] = joblib.load(SCORES / f"{family}_{part}.pkl")
+            scores.update(got)
+    val, test = infos["val"], infos["test"]
     for name, sv in on_val.items():
         st = on_test[name]
         usable = np.concatenate(sv)

@@ -9,3 +9,4 @@ recordings/
 # 58 MB, rebuilt by train.py
 cough_classifier.pkl
 results/cnn_run*.keras
+results/scores/

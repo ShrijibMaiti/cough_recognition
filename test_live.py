@@ -76,7 +76,7 @@ def test_rule_matches_evaluation():
 
 def test_measure():
     """One cough at 4.0-4.6 s: an alarm beside it is a hit, an alarm elsewhere is false."""
-    x, span, rule = np.zeros(SR * 10), np.array([[4.0, 4.6]]), (0.25, 1, "min", 0.5)
+    x, span, rule = SR * 10, np.array([[4.0, 4.6]]), (0.25, 1, "min", 0.5)
     for hot, found, false in ((4.5, 1, 0), (8.0, 0, 1), (None, 0, 0)):
         s = np.zeros(37)        # windows end at 1.00, 1.25, ... 10.00 s
         if hot:

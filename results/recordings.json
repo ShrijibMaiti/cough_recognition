@@ -1,0 +1,955 @@
+{
+  "kept": "cnn_run0",
+  "models": {
+    "random_forest": {
+      "rule": {
+        "hop": 0.25,
+        "agree": 1,
+        "combine": "min",
+        "threshold": 0.7500000000000001,
+        "coughs_found": 0.19487179487179487,
+        "false_per_hour": 17.127667382087566
+      },
+      "validation_rules": [
+        {
+          "hop": 0.5,
+          "agree": 1,
+          "combine": "min",
+          "threshold": 0.7500000000000001,
+          "coughs_found": 0.1692307692307692,
+          "false_per_hour": 10.465950954887436
+        },
+        {
+          "hop": 0.5,
+          "agree": 2,
+          "combine": "min",
+          "threshold": 0.6500000000000001,
+          "coughs_found": 0.17435897435897438,
+          "false_per_hour": 18.437942374602752
+        },
+        {
+          "hop": 0.5,
+          "agree": 2,
+          "combine": "mean",
+          "threshold": 0.7000000000000001,
+          "coughs_found": 0.1794871794871795,
+          "false_per_hour": 11.0083726864028
+        },
+        {
+          "hop": 0.25,
+          "agree": 1,
+          "combine": "min",
+          "threshold": 0.7500000000000001,
+          "coughs_found": 0.19487179487179487,
+          "false_per_hour": 17.127667382087566
+        },
+        {
+          "hop": 0.25,
+          "agree": 2,
+          "combine": "min",
+          "threshold": 0.7000000000000001,
+          "coughs_found": 0.1692307692307692,
+          "false_per_hour": 11.308372686402802
+        },
+        {
+          "hop": 0.25,
+          "agree": 3,
+          "combine": "min",
+          "threshold": 0.6500000000000001,
+          "coughs_found": 0.1794871794871795,
+          "false_per_hour": 13.579308228263004
+        },
+        {
+          "hop": 0.25,
+          "agree": 4,
+          "combine": "min",
+          "threshold": 0.6000000000000001,
+          "coughs_found": 0.18974358974358976,
+          "false_per_hour": 19.50579563560257
+        },
+        {
+          "hop": 0.25,
+          "agree": 2,
+          "combine": "mean",
+          "threshold": 0.7500000000000001,
+          "coughs_found": 0.15384615384615385,
+          "false_per_hour": 9.006993300164304
+        },
+        {
+          "hop": 0.25,
+          "agree": 3,
+          "combine": "mean",
+          "threshold": 0.7000000000000001,
+          "coughs_found": 0.18461538461538463,
+          "false_per_hour": 11.308372686402802
+        },
+        {
+          "hop": 0.25,
+          "agree": 4,
+          "combine": "mean",
+          "threshold": 0.7000000000000001,
+          "coughs_found": 0.1692307692307692,
+          "false_per_hour": 11.0083726864028
+        }
+      ],
+      "test": {
+        "conversation": {
+          "recordings": 10,
+          "hours": 1.6666666666666667,
+          "with_event": 1,
+          "false_events": 1,
+          "coughs": 61,
+          "found": 0,
+          "coughs_found": 0.0,
+          "share_with_event": 0.1,
+          "false_per_hour": 0.6
+        },
+        "cough recording": {
+          "recordings": 112,
+          "hours": 0.1759894444444444,
+          "with_event": 46,
+          "false_events": 62,
+          "coughs": 0,
+          "found": 0,
+          "share_with_event": 0.4107142857142857,
+          "false_per_hour": 352.29385600777834
+        },
+        "cough recording, room mic": {
+          "recordings": 112,
+          "hours": 0.1759894444444444,
+          "with_event": 21,
+          "false_events": 23,
+          "coughs": 0,
+          "found": 0,
+          "share_with_event": 0.1875,
+          "false_per_hour": 130.68965626095004
+        },
+        "breathing": {
+          "recordings": 45,
+          "hours": 0.18806543402777778,
+          "with_event": 2,
+          "false_events": 2,
+          "coughs": 0,
+          "found": 0,
+          "share_with_event": 0.044444444444444446,
+          "false_per_hour": 10.634596465529091
+        },
+        "breathing, room mic": {
+          "recordings": 45,
+          "hours": 0.18806543402777778,
+          "with_event": 1,
+          "false_events": 1,
+          "coughs": 0,
+          "found": 0,
+          "share_with_event": 0.022222222222222223,
+          "false_per_hour": 5.3172982327645455
+        },
+        "everyday noise": {
+          "recordings": 492,
+          "hours": 0.6833333333333312,
+          "with_event": 4,
+          "false_events": 4,
+          "coughs": 0,
+          "found": 0,
+          "share_with_event": 0.008130081300813009,
+          "false_per_hour": 5.8536585365853835
+        },
+        "counting": {
+          "recordings": 50,
+          "hours": 0.17935656249999993,
+          "with_event": 0,
+          "false_events": 0,
+          "coughs": 0,
+          "found": 0,
+          "share_with_event": 0.0,
+          "false_per_hour": 0.0
+        },
+        "counting, room mic": {
+          "recordings": 50,
+          "hours": 0.17935656249999993,
+          "with_event": 0,
+          "false_events": 0,
+          "coughs": 0,
+          "found": 0,
+          "share_with_event": 0.0,
+          "false_per_hour": 0.0
+        },
+        "one cough in conversation": {
+          "recordings": 112,
+          "hours": 0.24888888888888816,
+          "with_event": 3,
+          "false_events": 0,
+          "coughs": 112,
+          "found": 3,
+          "coughs_found": 0.026785714285714284,
+          "share_with_event": 0.026785714285714284,
+          "false_per_hour": 0.0
+        }
+      },
+      "test_summary": [
+        0.20833333333333334,
+        4.272063750528618
+      ]
+    },
+    "svm": {
+      "rule": {
+        "hop": 0.25,
+        "agree": 4,
+        "combine": "min",
+        "threshold": 2.245052337708439,
+        "coughs_found": 0.26666666666666666,
+        "false_per_hour": 16.827667382087565
+      },
+      "validation_rules": [
+        {
+          "hop": 0.5,
+          "agree": 1,
+          "combine": "min",
+          "threshold": 2.2843584106425134,
+          "coughs_found": 0.03076923076923077,
+          "false_per_hour": 4.646656259202674
+        },
+        {
+          "hop": 0.5,
+          "agree": 2,
+          "combine": "min",
+          "threshold": 2.259558527921538,
+          "coughs_found": 0.18461538461538463,
+          "false_per_hour": 10.765950954887437
+        },
+        {
+          "hop": 0.5,
+          "agree": 2,
+          "combine": "mean",
+          "threshold": 2.259558527921538,
+          "coughs_found": 0.23076923076923075,
+          "false_per_hour": 14.826287995849066
+        },
+        {
+          "hop": 0.25,
+          "agree": 1,
+          "combine": "min",
+          "threshold": 2.2843584106425134,
+          "coughs_found": 0.05128205128205129,
+          "false_per_hour": 5.232975477443718
+        },
+        {
+          "hop": 0.25,
+          "agree": 2,
+          "combine": "min",
+          "threshold": 2.259558527921538,
+          "coughs_found": 0.26153846153846155,
+          "false_per_hour": 15.71260721409011
+        },
+        {
+          "hop": 0.25,
+          "agree": 3,
+          "combine": "min",
+          "threshold": 2.259558527921538,
+          "coughs_found": 0.17948717948717952,
+          "false_per_hour": 10.765950954887437
+        },
+        {
+          "hop": 0.25,
+          "agree": 4,
+          "combine": "min",
+          "threshold": 2.245052337708439,
+          "coughs_found": 0.26666666666666666,
+          "false_per_hour": 16.827667382087565
+        },
+        {
+          "hop": 0.25,
+          "agree": 2,
+          "combine": "mean",
+          "threshold": 2.2843584106425134,
+          "coughs_found": 0.025641025641025644,
+          "false_per_hour": 1.758957654723132
+        },
+        {
+          "hop": 0.25,
+          "agree": 3,
+          "combine": "mean",
+          "threshold": 2.259558527921538,
+          "coughs_found": 0.26666666666666666,
+          "false_per_hour": 17.127667382087566
+        },
+        {
+          "hop": 0.25,
+          "agree": 4,
+          "combine": "mean",
+          "threshold": 2.259558527921538,
+          "coughs_found": 0.2153846153846154,
+          "false_per_hour": 15.655028945605476
+        }
+      ],
+      "test": {
+        "conversation": {
+          "recordings": 10,
+          "hours": 1.6666666666666667,
+          "with_event": 1,
+          "false_events": 0,
+          "coughs": 61,
+          "found": 1,
+          "coughs_found": 0.01639344262295082,
+          "share_with_event": 0.1,
+          "false_per_hour": 0.0
+        },
+        "cough recording": {
+          "recordings": 112,
+          "hours": 0.1759894444444444,
+          "with_event": 35,
+          "false_events": 47,
+          "coughs": 0,
+          "found": 0,
+          "share_with_event": 0.3125,
+          "false_per_hour": 267.0614714897675
+        },
+        "cough recording, room mic": {
+          "recordings": 112,
+          "hours": 0.1759894444444444,
+          "with_event": 35,
+          "false_events": 49,
+          "coughs": 0,
+          "found": 0,
+          "share_with_event": 0.3125,
+          "false_per_hour": 278.4257894255022
+        },
+        "breathing": {
+          "recordings": 45,
+          "hours": 0.18806543402777778,
+          "with_event": 0,
+          "false_events": 0,
+          "coughs": 0,
+          "found": 0,
+          "share_with_event": 0.0,
+          "false_per_hour": 0.0
+        },
+        "breathing, room mic": {
+          "recordings": 45,
+          "hours": 0.18806543402777778,
+          "with_event": 1,
+          "false_events": 1,
+          "coughs": 0,
+          "found": 0,
+          "share_with_event": 0.022222222222222223,
+          "false_per_hour": 5.3172982327645455
+        },
+        "everyday noise": {
+          "recordings": 492,
+          "hours": 0.6833333333333312,
+          "with_event": 4,
+          "false_events": 4,
+          "coughs": 0,
+          "found": 0,
+          "share_with_event": 0.008130081300813009,
+          "false_per_hour": 5.8536585365853835
+        },
+        "counting": {
+          "recordings": 50,
+          "hours": 0.17935656249999993,
+          "with_event": 0,
+          "false_events": 0,
+          "coughs": 0,
+          "found": 0,
+          "share_with_event": 0.0,
+          "false_per_hour": 0.0
+        },
+        "counting, room mic": {
+          "recordings": 50,
+          "hours": 0.17935656249999993,
+          "with_event": 0,
+          "false_events": 0,
+          "coughs": 0,
+          "found": 0,
+          "share_with_event": 0.0,
+          "false_per_hour": 0.0
+        },
+        "one cough in conversation": {
+          "recordings": 112,
+          "hours": 0.24888888888888816,
+          "with_event": 14,
+          "false_events": 0,
+          "coughs": 112,
+          "found": 14,
+          "coughs_found": 0.125,
+          "share_with_event": 0.125,
+          "false_per_hour": 0.0
+        }
+      },
+      "test_summary": [
+        0.25,
+        1.4634146341463459
+      ]
+    },
+    "cnn_run0": {
+      "rule": {
+        "hop": 0.25,
+        "agree": 4,
+        "combine": "mean",
+        "threshold": 0.6500000000000001,
+        "coughs_found": 0.8512820512820513,
+        "false_per_hour": 16.191286115400075
+      },
+      "validation_rules": [
+        {
+          "hop": 0.5,
+          "agree": 1,
+          "combine": "min",
+          "threshold": 0.95,
+          "coughs_found": 0.8256410256410257,
+          "false_per_hour": 10.702208124682038
+        },
+        {
+          "hop": 0.5,
+          "agree": 2,
+          "combine": "min",
+          "threshold": 0.6000000000000001,
+          "coughs_found": 0.8051282051282053,
+          "false_per_hour": 15.891286115400076
+        },
+        {
+          "hop": 0.5,
+          "agree": 2,
+          "combine": "mean",
+          "threshold": 0.7000000000000001,
+          "coughs_found": 0.8153846153846155,
+          "false_per_hour": 17.07760533364112
+        },
+        {
+          "hop": 0.25,
+          "agree": 1,
+          "combine": "min",
+          "threshold": 0.97,
+          "coughs_found": 0.841025641025641,
+          "false_per_hour": 16.94545859464094
+        },
+        {
+          "hop": 0.25,
+          "agree": 2,
+          "combine": "min",
+          "threshold": 0.8500000000000001,
+          "coughs_found": 0.8205128205128206,
+          "false_per_hour": 17.54545859464094
+        },
+        {
+          "hop": 0.25,
+          "agree": 3,
+          "combine": "min",
+          "threshold": 0.6000000000000001,
+          "coughs_found": 0.8358974358974359,
+          "false_per_hour": 14.806669791780918
+        },
+        {
+          "hop": 0.25,
+          "agree": 4,
+          "combine": "min",
+          "threshold": 0.35000000000000003,
+          "coughs_found": 0.8000000000000002,
+          "false_per_hour": 19.065303938120664
+        },
+        {
+          "hop": 0.25,
+          "agree": 2,
+          "combine": "mean",
+          "threshold": 0.9000000000000001,
+          "coughs_found": 0.8307692307692308,
+          "false_per_hour": 19.816394136501142
+        },
+        {
+          "hop": 0.25,
+          "agree": 3,
+          "combine": "mean",
+          "threshold": 0.8,
+          "coughs_found": 0.8358974358974359,
+          "false_per_hour": 13.920350573539872
+        },
+        {
+          "hop": 0.25,
+          "agree": 4,
+          "combine": "mean",
+          "threshold": 0.6500000000000001,
+          "coughs_found": 0.8512820512820513,
+          "false_per_hour": 16.191286115400075
+        }
+      ],
+      "test": {
+        "conversation": {
+          "recordings": 10,
+          "hours": 1.6666666666666667,
+          "with_event": 6,
+          "false_events": 3,
+          "coughs": 61,
+          "found": 4,
+          "coughs_found": 0.06557377049180328,
+          "share_with_event": 0.6,
+          "false_per_hour": 1.7999999999999998
+        },
+        "cough recording": {
+          "recordings": 112,
+          "hours": 0.1759894444444444,
+          "with_event": 110,
+          "false_events": 153,
+          "coughs": 0,
+          "found": 0,
+          "share_with_event": 0.9821428571428571,
+          "false_per_hour": 869.3703220837111
+        },
+        "cough recording, room mic": {
+          "recordings": 112,
+          "hours": 0.1759894444444444,
+          "with_event": 108,
+          "false_events": 145,
+          "coughs": 0,
+          "found": 0,
+          "share_with_event": 0.9642857142857143,
+          "false_per_hour": 823.913050340772
+        },
+        "breathing": {
+          "recordings": 45,
+          "hours": 0.18806543402777778,
+          "with_event": 3,
+          "false_events": 3,
+          "coughs": 0,
+          "found": 0,
+          "share_with_event": 0.06666666666666667,
+          "false_per_hour": 15.951894698293636
+        },
+        "breathing, room mic": {
+          "recordings": 45,
+          "hours": 0.18806543402777778,
+          "with_event": 4,
+          "false_events": 6,
+          "coughs": 0,
+          "found": 0,
+          "share_with_event": 0.08888888888888889,
+          "false_per_hour": 31.90378939658727
+        },
+        "everyday noise": {
+          "recordings": 492,
+          "hours": 0.6833333333333312,
+          "with_event": 5,
+          "false_events": 5,
+          "coughs": 0,
+          "found": 0,
+          "share_with_event": 0.01016260162601626,
+          "false_per_hour": 7.31707317073173
+        },
+        "counting": {
+          "recordings": 50,
+          "hours": 0.17935656249999993,
+          "with_event": 1,
+          "false_events": 1,
+          "coughs": 0,
+          "found": 0,
+          "share_with_event": 0.02,
+          "false_per_hour": 5.575485982008606
+        },
+        "counting, room mic": {
+          "recordings": 50,
+          "hours": 0.17935656249999993,
+          "with_event": 1,
+          "false_events": 1,
+          "coughs": 0,
+          "found": 0,
+          "share_with_event": 0.02,
+          "false_per_hour": 5.575485982008606
+        },
+        "one cough in conversation": {
+          "recordings": 112,
+          "hours": 0.24888888888888816,
+          "with_event": 78,
+          "false_events": 0,
+          "coughs": 112,
+          "found": 78,
+          "coughs_found": 0.6964285714285714,
+          "share_with_event": 0.6964285714285714,
+          "false_per_hour": 0.0
+        }
+      },
+      "test_summary": [
+        0.8809523809523809,
+        7.661113462758493
+      ]
+    },
+    "cnn_run1": {
+      "rule": {
+        "hop": 0.25,
+        "agree": 4,
+        "combine": "mean",
+        "threshold": 0.8,
+        "coughs_found": 0.841025641025641,
+        "false_per_hour": 19.31809703112303
+      },
+      "validation_rules": [
+        {
+          "hop": 0.5,
+          "agree": 1,
+          "combine": "min",
+          "threshold": 0.995,
+          "coughs_found": 0.7487179487179487,
+          "false_per_hour": 14.404966897159031
+        },
+        {
+          "hop": 0.5,
+          "agree": 2,
+          "combine": "min",
+          "threshold": 0.8500000000000001,
+          "coughs_found": 0.7692307692307693,
+          "false_per_hour": 17.572593018747277
+        },
+        {
+          "hop": 0.5,
+          "agree": 2,
+          "combine": "mean",
+          "threshold": 0.9000000000000001,
+          "coughs_found": 0.7794871794871795,
+          "false_per_hour": 17.603036863125574
+        },
+        {
+          "hop": 0.25,
+          "agree": 1,
+          "combine": "min",
+          "threshold": 0.999,
+          "coughs_found": 0.7025641025641026,
+          "false_per_hour": 3.7876986044795418
+        },
+        {
+          "hop": 0.25,
+          "agree": 2,
+          "combine": "min",
+          "threshold": 0.99,
+          "coughs_found": 0.7333333333333334,
+          "false_per_hour": 8.299125843821653
+        },
+        {
+          "hop": 0.25,
+          "agree": 3,
+          "combine": "min",
+          "threshold": 0.8500000000000001,
+          "coughs_found": 0.7948717948717948,
+          "false_per_hour": 17.63348070750387
+        },
+        {
+          "hop": 0.25,
+          "agree": 4,
+          "combine": "min",
+          "threshold": 0.55,
+          "coughs_found": 0.8307692307692308,
+          "false_per_hour": 17.933480707503872
+        },
+        {
+          "hop": 0.25,
+          "agree": 2,
+          "combine": "mean",
+          "threshold": 0.99,
+          "coughs_found": 0.7538461538461538,
+          "false_per_hour": 19.833157199120482
+        },
+        {
+          "hop": 0.25,
+          "agree": 3,
+          "combine": "mean",
+          "threshold": 0.9000000000000001,
+          "coughs_found": 0.8205128205128206,
+          "false_per_hour": 19.904416249364075
+        },
+        {
+          "hop": 0.25,
+          "agree": 4,
+          "combine": "mean",
+          "threshold": 0.8,
+          "coughs_found": 0.841025641025641,
+          "false_per_hour": 19.31809703112303
+        }
+      ],
+      "test": {
+        "conversation": {
+          "recordings": 10,
+          "hours": 1.6666666666666667,
+          "with_event": 5,
+          "false_events": 3,
+          "coughs": 61,
+          "found": 4,
+          "coughs_found": 0.06557377049180328,
+          "share_with_event": 0.5,
+          "false_per_hour": 1.7999999999999998
+        },
+        "cough recording": {
+          "recordings": 112,
+          "hours": 0.1759894444444444,
+          "with_event": 107,
+          "false_events": 160,
+          "coughs": 0,
+          "found": 0,
+          "share_with_event": 0.9553571428571429,
+          "false_per_hour": 909.1454348587828
+        },
+        "cough recording, room mic": {
+          "recordings": 112,
+          "hours": 0.1759894444444444,
+          "with_event": 109,
+          "false_events": 163,
+          "coughs": 0,
+          "found": 0,
+          "share_with_event": 0.9732142857142857,
+          "false_per_hour": 926.191911762385
+        },
+        "breathing": {
+          "recordings": 45,
+          "hours": 0.18806543402777778,
+          "with_event": 3,
+          "false_events": 3,
+          "coughs": 0,
+          "found": 0,
+          "share_with_event": 0.06666666666666667,
+          "false_per_hour": 15.951894698293636
+        },
+        "breathing, room mic": {
+          "recordings": 45,
+          "hours": 0.18806543402777778,
+          "with_event": 3,
+          "false_events": 4,
+          "coughs": 0,
+          "found": 0,
+          "share_with_event": 0.06666666666666667,
+          "false_per_hour": 21.269192931058182
+        },
+        "everyday noise": {
+          "recordings": 492,
+          "hours": 0.6833333333333312,
+          "with_event": 3,
+          "false_events": 3,
+          "coughs": 0,
+          "found": 0,
+          "share_with_event": 0.006097560975609756,
+          "false_per_hour": 4.390243902439038
+        },
+        "counting": {
+          "recordings": 50,
+          "hours": 0.17935656249999993,
+          "with_event": 1,
+          "false_events": 1,
+          "coughs": 0,
+          "found": 0,
+          "share_with_event": 0.02,
+          "false_per_hour": 5.575485982008606
+        },
+        "counting, room mic": {
+          "recordings": 50,
+          "hours": 0.17935656249999993,
+          "with_event": 2,
+          "false_events": 2,
+          "coughs": 0,
+          "found": 0,
+          "share_with_event": 0.04,
+          "false_per_hour": 11.150971964017211
+        },
+        "one cough in conversation": {
+          "recordings": 112,
+          "hours": 0.24888888888888816,
+          "with_event": 76,
+          "false_events": 0,
+          "coughs": 112,
+          "found": 76,
+          "coughs_found": 0.6785714285714286,
+          "share_with_event": 0.6785714285714286,
+          "false_per_hour": 0.0
+        }
+      },
+      "test_summary": [
+        0.8690476190476191,
+        6.92940614568532
+      ]
+    },
+    "cnn_run2": {
+      "rule": {
+        "hop": 0.25,
+        "agree": 3,
+        "combine": "min",
+        "threshold": 0.7500000000000001,
+        "coughs_found": 0.8205128205128206,
+        "false_per_hour": 19.87397240498578
+      },
+      "validation_rules": [
+        {
+          "hop": 0.5,
+          "agree": 1,
+          "combine": "min",
+          "threshold": 0.95,
+          "coughs_found": 0.7897435897435897,
+          "false_per_hour": 14.927316145783104
+        },
+        {
+          "hop": 0.5,
+          "agree": 2,
+          "combine": "min",
+          "threshold": 0.7500000000000001,
+          "coughs_found": 0.7846153846153846,
+          "false_per_hour": 10.958083498544784
+        },
+        {
+          "hop": 0.5,
+          "agree": 2,
+          "combine": "mean",
+          "threshold": 0.8,
+          "coughs_found": 0.8000000000000002,
+          "false_per_hour": 17.650243770123208
+        },
+        {
+          "hop": 0.25,
+          "agree": 1,
+          "combine": "min",
+          "threshold": 0.97,
+          "coughs_found": 0.8051282051282053,
+          "false_per_hour": 14.040996927542059
+        },
+        {
+          "hop": 0.25,
+          "agree": 2,
+          "combine": "min",
+          "threshold": 0.9000000000000001,
+          "coughs_found": 0.7948717948717948,
+          "false_per_hour": 16.147161489262825
+        },
+        {
+          "hop": 0.25,
+          "agree": 3,
+          "combine": "min",
+          "threshold": 0.7500000000000001,
+          "coughs_found": 0.8205128205128206,
+          "false_per_hour": 19.87397240498578
+        },
+        {
+          "hop": 0.25,
+          "agree": 4,
+          "combine": "min",
+          "threshold": 0.6500000000000001,
+          "coughs_found": 0.7641025641025642,
+          "false_per_hour": 15.530398426643487
+        },
+        {
+          "hop": 0.25,
+          "agree": 2,
+          "combine": "mean",
+          "threshold": 0.95,
+          "coughs_found": 0.7692307692307692,
+          "false_per_hour": 6.328190301961451
+        },
+        {
+          "hop": 0.25,
+          "agree": 3,
+          "combine": "mean",
+          "threshold": 0.8500000000000001,
+          "coughs_found": 0.8205128205128206,
+          "false_per_hour": 19.904416249364075
+        },
+        {
+          "hop": 0.25,
+          "agree": 4,
+          "combine": "mean",
+          "threshold": 0.8,
+          "coughs_found": 0.7948717948717948,
+          "false_per_hour": 14.445782103024326
+        }
+      ],
+      "test": {
+        "conversation": {
+          "recordings": 10,
+          "hours": 1.6666666666666667,
+          "with_event": 4,
+          "false_events": 1,
+          "coughs": 61,
+          "found": 3,
+          "coughs_found": 0.04918032786885246,
+          "share_with_event": 0.4,
+          "false_per_hour": 0.6
+        },
+        "cough recording": {
+          "recordings": 112,
+          "hours": 0.1759894444444444,
+          "with_event": 105,
+          "false_events": 151,
+          "coughs": 0,
+          "found": 0,
+          "share_with_event": 0.9375,
+          "false_per_hour": 858.0060041479763
+        },
+        "cough recording, room mic": {
+          "recordings": 112,
+          "hours": 0.1759894444444444,
+          "with_event": 105,
+          "false_events": 161,
+          "coughs": 0,
+          "found": 0,
+          "share_with_event": 0.9375,
+          "false_per_hour": 914.8275938266502
+        },
+        "breathing": {
+          "recordings": 45,
+          "hours": 0.18806543402777778,
+          "with_event": 1,
+          "false_events": 2,
+          "coughs": 0,
+          "found": 0,
+          "share_with_event": 0.022222222222222223,
+          "false_per_hour": 10.634596465529091
+        },
+        "breathing, room mic": {
+          "recordings": 45,
+          "hours": 0.18806543402777778,
+          "with_event": 2,
+          "false_events": 3,
+          "coughs": 0,
+          "found": 0,
+          "share_with_event": 0.044444444444444446,
+          "false_per_hour": 15.951894698293636
+        },
+        "everyday noise": {
+          "recordings": 492,
+          "hours": 0.6833333333333312,
+          "with_event": 5,
+          "false_events": 6,
+          "coughs": 0,
+          "found": 0,
+          "share_with_event": 0.01016260162601626,
+          "false_per_hour": 8.780487804878076
+        },
+        "counting": {
+          "recordings": 50,
+          "hours": 0.17935656249999993,
+          "with_event": 2,
+          "false_events": 2,
+          "coughs": 0,
+          "found": 0,
+          "share_with_event": 0.04,
+          "false_per_hour": 11.150971964017211
+        },
+        "counting, room mic": {
+          "recordings": 50,
+          "hours": 0.17935656249999993,
+          "with_event": 2,
+          "false_events": 2,
+          "coughs": 0,
+          "found": 0,
+          "share_with_event": 0.04,
+          "false_per_hour": 11.150971964017211
+        },
+        "one cough in conversation": {
+          "recordings": 112,
+          "hours": 0.24888888888888816,
+          "with_event": 68,
+          "false_events": 0,
+          "coughs": 112,
+          "found": 68,
+          "coughs_found": 0.6071428571428571,
+          "share_with_event": 0.6071428571428571,
+          "false_per_hour": 0.0
+        }
+      },
+      "test_summary": [
+        0.8273809523809524,
+        7.791514058606095
+      ]
+    }
+  }
+}
