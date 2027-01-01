@@ -1,0 +1,518 @@
+{
+  "random_forest": {
+    "validation": {
+      "mfcc_only": {
+        "macro_f1": 0.7573639028305384,
+        "cough_average_precision": 0.5858285903655188
+      },
+      "spectral_only": {
+        "macro_f1": 0.6886407737981864,
+        "cough_average_precision": 0.37237676044425905
+      },
+      "all": {
+        "macro_f1": 0.7693559631059631,
+        "cough_average_precision": 0.6154602812342588
+      }
+    },
+    "test": {
+      "untouched": {
+        "macro_f1": 0.8293454045524972,
+        "cough_recall": 0.6658823529411765,
+        "cough_false_positive_rate": 0.033112582781456956,
+        "cough_average_precision": 0.7332331467712571,
+        "cough_recall_at_2pct_false_positives": 0.5552941176470588,
+        "per_class": {
+          "cough": {
+            "precision": 0.6852300242130751,
+            "recall": 0.6658823529411765,
+            "f1-score": 0.6754176610978521,
+            "support": 425.0
+          },
+          "noise": {
+            "precision": 0.9069955519611808,
+            "recall": 0.9044354838709677,
+            "f1-score": 0.9057137088633151,
+            "support": 2480.0
+          },
+          "speech": {
+            "precision": 0.9010238907849829,
+            "recall": 0.9128630705394191,
+            "f1-score": 0.9069048436963243,
+            "support": 1446.0
+          },
+          "accuracy": 0.8839347276488163,
+          "macro avg": {
+            "precision": 0.8310831556530797,
+            "recall": 0.8277269691171877,
+            "f1-score": 0.8293454045524972,
+            "support": 4351.0
+          },
+          "weighted avg": {
+            "precision": 0.8833491784025214,
+            "recall": 0.8839347276488163,
+            "f1-score": 0.8836145502028254,
+            "support": 4351.0
+          }
+        }
+      },
+      "room_mic": {
+        "macro_f1": 0.7568299839685732,
+        "cough_recall": 0.44,
+        "cough_false_positive_rate": 0.01859398879266429,
+        "cough_average_precision": 0.6428009018168693,
+        "cough_recall_at_2pct_false_positives": 0.47058823529411764,
+        "per_class": {
+          "cough": {
+            "precision": 0.7192307692307692,
+            "recall": 0.44,
+            "f1-score": 0.545985401459854,
+            "support": 425.0
+          },
+          "noise": {
+            "precision": 0.8489795918367347,
+            "recall": 0.9225806451612903,
+            "f1-score": 0.8842512077294686,
+            "support": 2480.0
+          },
+          "speech": {
+            "precision": 0.8553008595988538,
+            "recall": 0.8257261410788381,
+            "f1-score": 0.840253342716397,
+            "support": 1446.0
+          },
+          "accuracy": 0.8432544242702827,
+          "macro avg": {
+            "precision": 0.8078370735554525,
+            "recall": 0.7294355954133761,
+            "f1-score": 0.7568299839685732,
+            "support": 4351.0
+          },
+          "weighted avg": {
+            "precision": 0.8384066898777571,
+            "recall": 0.8432544242702827,
+            "f1-score": 0.8365877095742198,
+            "support": 4351.0
+          }
+        }
+      },
+      "20dB": {
+        "macro_f1": 0.5533113843304697,
+        "cough_recall": 0.5858823529411765,
+        "cough_false_positive_rate": 0.017980636237897647,
+        "cough_average_precision": 0.90847762592526,
+        "cough_recall_at_2pct_false_positives": 0.6588235294117647,
+        "per_class": {
+          "cough": {
+            "precision": 0.9054545454545454,
+            "recall": 0.5858823529411765,
+            "f1-score": 0.7114285714285714,
+            "support": 425.0
+          },
+          "noise": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1-score": 0.0,
+            "support": 0.0
+          },
+          "speech": {
+            "precision": 0.9894815927873779,
+            "recall": 0.9107883817427386,
+            "f1-score": 0.9485055815628376,
+            "support": 1446.0
+          },
+          "accuracy": 0.8369855692143239,
+          "macro avg": {
+            "precision": 0.6316453794139744,
+            "recall": 0.49889024489463835,
+            "f1-score": 0.5533113843304697,
+            "support": 1871.0
+          },
+          "weighted avg": {
+            "precision": 0.9703947434466756,
+            "recall": 0.8369855692143239,
+            "f1-score": 0.8946532409390733,
+            "support": 1871.0
+          }
+        }
+      },
+      "10dB": {
+        "macro_f1": 0.47480931835016277,
+        "cough_recall": 0.36,
+        "cough_false_positive_rate": 0.01867219917012448,
+        "cough_average_precision": 0.8318443497067278,
+        "cough_recall_at_2pct_false_positives": 0.4470588235294118,
+        "per_class": {
+          "cough": {
+            "precision": 0.85,
+            "recall": 0.36,
+            "f1-score": 0.5057851239669422,
+            "support": 425.0
+          },
+          "noise": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1-score": 0.0,
+            "support": 0.0
+          },
+          "speech": {
+            "precision": 0.9722007722007722,
+            "recall": 0.8706777316735823,
+            "f1-score": 0.9186428310835462,
+            "support": 1446.0
+          },
+          "accuracy": 0.7546766435061465,
+          "macro avg": {
+            "precision": 0.6074002574002574,
+            "recall": 0.41022591055786073,
+            "f1-score": 0.47480931835016277,
+            "support": 1871.0
+          },
+          "weighted avg": {
+            "precision": 0.9444427133096294,
+            "recall": 0.7546766435061465,
+            "f1-score": 0.8248616843574337,
+            "support": 1871.0
+          }
+        }
+      },
+      "5dB": {
+        "macro_f1": 0.4233592933641292,
+        "cough_recall": 0.26588235294117646,
+        "cough_false_positive_rate": 0.014522821576763486,
+        "cough_average_precision": 0.7410591326295709,
+        "cough_recall_at_2pct_false_positives": 0.3176470588235294,
+        "per_class": {
+          "cough": {
+            "precision": 0.8432835820895522,
+            "recall": 0.26588235294117646,
+            "f1-score": 0.40429338103756707,
+            "support": 425.0
+          },
+          "noise": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1-score": 0.0,
+            "support": 0.0
+          },
+          "speech": {
+            "precision": 0.9549624687239366,
+            "recall": 0.7918395573997233,
+            "f1-score": 0.8657844990548205,
+            "support": 1446.0
+          },
+          "accuracy": 0.672367717797969,
+          "macro avg": {
+            "precision": 0.5994153502711629,
+            "recall": 0.3525739701136333,
+            "f1-score": 0.4233592933641292,
+            "support": 1871.0
+          },
+          "weighted avg": {
+            "precision": 0.9295944693548219,
+            "recall": 0.672367717797969,
+            "f1-score": 0.7609562119584375,
+            "support": 1871.0
+          }
+        }
+      },
+      "0dB": {
+        "macro_f1": 0.3481668131592491,
+        "cough_recall": 0.1952941176470588,
+        "cough_false_positive_rate": 0.017980636237897647,
+        "cough_average_precision": 0.5713267097680508,
+        "cough_recall_at_2pct_false_positives": 0.23529411764705882,
+        "per_class": {
+          "cough": {
+            "precision": 0.7614678899082569,
+            "recall": 0.1952941176470588,
+            "f1-score": 0.31086142322097376,
+            "support": 425.0
+          },
+          "noise": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1-score": 0.0,
+            "support": 0.0
+          },
+          "speech": {
+            "precision": 0.9233997901364114,
+            "recall": 0.6085753803596127,
+            "f1-score": 0.7336390162567736,
+            "support": 1446.0
+          },
+          "accuracy": 0.5146980224478889,
+          "macro avg": {
+            "precision": 0.5616225600148894,
+            "recall": 0.26795649933555715,
+            "f1-score": 0.3481668131592491,
+            "support": 1871.0
+          },
+          "weighted avg": {
+            "precision": 0.8866167556110423,
+            "recall": 0.5146980224478888,
+            "f1-score": 0.6376045549846118,
+            "support": 1871.0
+          }
+        }
+      }
+    }
+  },
+  "svm": {
+    "validation": {
+      "mfcc_only": {
+        "macro_f1": 0.7588964194421205,
+        "cough_average_precision": 0.4916624174056033
+      },
+      "spectral_only": {
+        "macro_f1": 0.6724030518037126,
+        "cough_average_precision": 0.35405497969756977
+      },
+      "all": {
+        "macro_f1": 0.7859676990422151,
+        "cough_average_precision": 0.576324322796312
+      }
+    },
+    "test": {
+      "untouched": {
+        "macro_f1": 0.820288670886954,
+        "cough_recall": 0.6894117647058824,
+        "cough_false_positive_rate": 0.040244523688232295,
+        "cough_average_precision": 0.6916102985343399,
+        "cough_recall_at_2pct_false_positives": 0.508235294117647,
+        "per_class": {
+          "cough": {
+            "precision": 0.6496674057649667,
+            "recall": 0.6894117647058824,
+            "f1-score": 0.6689497716894978,
+            "support": 425.0
+          },
+          "noise": {
+            "precision": 0.9141666666666667,
+            "recall": 0.8846774193548387,
+            "f1-score": 0.8991803278688525,
+            "support": 2480.0
+          },
+          "speech": {
+            "precision": 0.8766666666666667,
+            "recall": 0.9094052558782849,
+            "f1-score": 0.8927359131025119,
+            "support": 1446.0
+          },
+          "accuracy": 0.8738221098598024,
+          "macro avg": {
+            "precision": 0.8135002463661,
+            "recall": 0.8278314799796687,
+            "f1-score": 0.820288670886954,
+            "support": 4351.0
+          },
+          "weighted avg": {
+            "precision": 0.8758680718877141,
+            "recall": 0.8738221098598024,
+            "f1-score": 0.8745499876876633,
+            "support": 4351.0
+          }
+        }
+      },
+      "room_mic": {
+        "macro_f1": 0.7671533360560515,
+        "cough_recall": 0.6235294117647059,
+        "cough_false_positive_rate": 0.054508405501782986,
+        "cough_average_precision": 0.5772339830314549,
+        "cough_recall_at_2pct_false_positives": 0.3976470588235294,
+        "per_class": {
+          "cough": {
+            "precision": 0.5532359081419624,
+            "recall": 0.6235294117647059,
+            "f1-score": 0.5862831858407079,
+            "support": 425.0
+          },
+          "noise": {
+            "precision": 0.887920298879203,
+            "recall": 0.8625,
+            "f1-score": 0.8750255676007364,
+            "support": 2480.0
+          },
+          "speech": {
+            "precision": 0.83526999316473,
+            "recall": 0.8450899031811895,
+            "f1-score": 0.8401512547267103,
+            "support": 1446.0
+          },
+          "accuracy": 0.8333716387037463,
+          "macro avg": {
+            "precision": 0.7588087333952984,
+            "recall": 0.7770397716486318,
+            "f1-score": 0.7671533360560515,
+            "support": 4351.0
+          },
+          "weighted avg": {
+            "precision": 0.8377310991259382,
+            "recall": 0.8333716387037463,
+            "f1-score": 0.8352315504405771,
+            "support": 4351.0
+          }
+        }
+      },
+      "20dB": {
+        "macro_f1": 0.5385024154589372,
+        "cough_recall": 0.56,
+        "cough_false_positive_rate": 0.025587828492392807,
+        "cough_average_precision": 0.8438413343470533,
+        "cough_recall_at_2pct_false_positives": 0.5364705882352941,
+        "per_class": {
+          "cough": {
+            "precision": 0.8654545454545455,
+            "recall": 0.56,
+            "f1-score": 0.68,
+            "support": 425.0
+          },
+          "noise": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1-score": 0.0,
+            "support": 0.0
+          },
+          "speech": {
+            "precision": 0.982496194824962,
+            "recall": 0.892807745504841,
+            "f1-score": 0.9355072463768116,
+            "support": 1446.0
+          },
+          "accuracy": 0.8172100481026189,
+          "macro avg": {
+            "precision": 0.6159835800931691,
+            "recall": 0.4842692485016136,
+            "f1-score": 0.5385024154589372,
+            "support": 1871.0
+          },
+          "weighted avg": {
+            "precision": 0.9559100371646588,
+            "recall": 0.8172100481026189,
+            "f1-score": 0.8774684544419399,
+            "support": 1871.0
+          }
+        }
+      },
+      "10dB": {
+        "macro_f1": 0.5149602926573504,
+        "cough_recall": 0.48470588235294115,
+        "cough_false_positive_rate": 0.024204702627939143,
+        "cough_average_precision": 0.7872116465374286,
+        "cough_recall_at_2pct_false_positives": 0.45176470588235296,
+        "per_class": {
+          "cough": {
+            "precision": 0.8547717842323651,
+            "recall": 0.48470588235294115,
+            "f1-score": 0.6186186186186187,
+            "support": 425.0
+          },
+          "noise": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1-score": 0.0,
+            "support": 0.0
+          },
+          "speech": {
+            "precision": 0.9755164498852333,
+            "recall": 0.8817427385892116,
+            "f1-score": 0.9262622593534326,
+            "support": 1446.0
+          },
+          "accuracy": 0.7915553180117584,
+          "macro avg": {
+            "precision": 0.6100960780391995,
+            "recall": 0.4554828736473842,
+            "f1-score": 0.5149602926573504,
+            "support": 1871.0
+          },
+          "weighted avg": {
+            "precision": 0.9480891474253355,
+            "recall": 0.7915553180117584,
+            "f1-score": 0.8563806199561607,
+            "support": 1871.0
+          }
+        }
+      },
+      "5dB": {
+        "macro_f1": 0.4638300082939386,
+        "cough_recall": 0.37411764705882355,
+        "cough_false_positive_rate": 0.029737206085753802,
+        "cough_average_precision": 0.7195484084939916,
+        "cough_recall_at_2pct_false_positives": 0.32235294117647056,
+        "per_class": {
+          "cough": {
+            "precision": 0.7871287128712872,
+            "recall": 0.37411764705882355,
+            "f1-score": 0.507177033492823,
+            "support": 425.0
+          },
+          "noise": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1-score": 0.0,
+            "support": 0.0
+          },
+          "speech": {
+            "precision": 0.9640816326530612,
+            "recall": 0.8167358229598893,
+            "f1-score": 0.8843129913889929,
+            "support": 1446.0
+          },
+          "accuracy": 0.7161945483698557,
+          "macro avg": {
+            "precision": 0.5837367818414495,
+            "recall": 0.3969511566729043,
+            "f1-score": 0.4638300082939386,
+            "support": 1871.0
+          },
+          "weighted avg": {
+            "precision": 0.9238865546694941,
+            "recall": 0.7161945483698557,
+            "f1-score": 0.798646084865277,
+            "support": 1871.0
+          }
+        }
+      },
+      "0dB": {
+        "macro_f1": 0.37960721011568466,
+        "cough_recall": 0.24705882352941178,
+        "cough_false_positive_rate": 0.04149377593360996,
+        "cough_average_precision": 0.5809645652798701,
+        "cough_recall_at_2pct_false_positives": 0.2023529411764706,
+        "per_class": {
+          "cough": {
+            "precision": 0.6363636363636364,
+            "recall": 0.24705882352941178,
+            "f1-score": 0.3559322033898305,
+            "support": 425.0
+          },
+          "noise": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1-score": 0.0,
+            "support": 0.0
+          },
+          "speech": {
+            "precision": 0.939922480620155,
+            "recall": 0.6708160442600276,
+            "f1-score": 0.7828894269572235,
+            "support": 1446.0
+          },
+          "accuracy": 0.5745590593265634,
+          "macro avg": {
+            "precision": 0.5254287056612638,
+            "recall": 0.30595828926314644,
+            "f1-score": 0.37960721011568466,
+            "support": 1871.0
+          },
+          "weighted avg": {
+            "precision": 0.8709687078734847,
+            "recall": 0.5745590593265634,
+            "f1-score": 0.6859055573601406,
+            "support": 1871.0
+          }
+        }
+      }
+    }
+  }
+}

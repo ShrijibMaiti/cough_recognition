@@ -1,0 +1,13 @@
+numpy
+pandas
+scipy
+librosa
+numba>=0.61  # without a floor, uv picks a 2021 release that cannot build
+soundfile
+matplotlib
+scikit-learn==1.10.0  # the people split and the saved model both depend on the version
+streamlit
+plotly
+pyserial
+sounddevice  # laptop microphone source
+tensorflow  # runs the CNN live

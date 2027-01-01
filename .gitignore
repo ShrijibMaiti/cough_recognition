@@ -1,0 +1,11 @@
+.venv/
+__pycache__/
+downloads/
+# audio is rebuilt by dataset/download.py
+dataset/raw/
+dataset/conversation/
+# voices of real people: never publish
+recordings/
+# 58 MB, rebuilt by train.py
+cough_classifier.pkl
+results/cnn_run*.keras
